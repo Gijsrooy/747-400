@@ -73,10 +73,16 @@
             <item>
                 <name>APU GENERATOR 1 switch</name>
                 <value>Push (verify that the ON light is illuminated)</value>
+                <condition>
+                    <property>/systems/electrical/apu-generator[0]</property>
+                </condition>
             </item>
             <item>
                 <name>APU GENERATOR 2 switch</name>
                 <value>Push (verify that the ON light is illuminated)</value>
+                <condition>
+                    <property>/systems/electrical/apu-generator[1]</property>
+                </condition>
             </item>
             <item>
                 <name>DEMAND pump selectors</name>
@@ -104,33 +110,61 @@
                     </and>
                 </condition>
             </item>
-            <!--
             <item>
                 <name>FUEL TRANSFER MAIN 1 AND 4 switch</name>
                 <value>OFF</value>
+                <condition>
+                    <not>
+                        <property>/controls/fuel/transfer-main-1-4</property>
+                    </not>
+                </condition>
             </item>
             <item>
                 <name>Engine fire switches</name>
                 <value>In</value>
-            </item>
-            -->
-            <item>
-                <name>START switches</name>
-                <value>In, extinguished</value>
                 <condition>
                     <not>
                         <or>
-                            <property>/controls/engines/engine[0]/starter</property>
-                            <property>/controls/engines/engine[1]/starter</property>
-                            <property>/controls/engines/engine[2]/starter</property>
-                            <property>/controls/engines/engine[3]/starter</property>
+                            <property>/controls/engines/engine[0]/fire</property>
+                            <property>/controls/engines/engine[1]/fire</property>
+                            <property>/controls/engines/engine[2]/fire</property>
+                            <property>/controls/engines/engine[3]/fire</property>
                         </or>
                     </not>
                 </condition>
             </item>
             <item>
+                <name>START switches</name>
+                <value>In, extinguished</value>
+                <condition>
+                    <and>
+                        <not>
+                            <or>
+                                <property>/systems/ignition/start-switch-1</property>
+                                <property>/systems/ignition/start-switch-2</property>
+                                <property>/systems/ignition/start-switch-3</property>
+                                <property>/systems/ignition/start-switch-4</property>
+                            </or>
+                        </not>
+                        <not>
+                            <or>
+                                <property>/systems/ignition/starter-1</property>
+                                <property>/systems/ignition/starter-2</property>
+                                <property>/systems/ignition/starter-3</property>
+                                <property>/systems/ignition/starter-4</property>
+                            </or>
+                        </not>
+                    </and>
+                </condition>
+            </item>
+            <item>
                 <name>CONTINOUS IGNITION switch</name>
                 <value>Off</value>
+                <condition>
+                    <not>
+                        <property>/controls/engines/con-ignition</property>
+                    </not>
+                </condition>
             </item>
             <item>
                 <name>Fuel jettison NOZZLE valve switches</name>
@@ -286,6 +320,9 @@
             <item>
                 <name>FLIGHT DIRECTOR switch</name>
                 <value>ON</value>
+                <condition>
+                    <property>/it-autoflight/input/fd2</property>
+                </condition>
             </item>
             <item>
                 <name>Clock</name>
@@ -346,14 +383,30 @@
             <item>
                 <name>FLIGHT DIRECTOR switch</name>
                 <value>ON</value>
+                <condition>
+                    <property>/it-autoflight/input/fd1</property>
+                </condition>
             </item>
             <item>
                 <name>BANK LIMIT selector</name>
                 <value>AUTO</value>
+                <condition>
+                    <equals>
+                        <property>/it-autoflight/input/bank-limit-sw</property>
+                        <value>0</value>
+                    </equals>
+                </condition>
             </item>
             <item>
                 <name>Autopilot DISENGAGE bar</name>
                 <value>Up</value>
+                <condition>
+                    <and>
+                        <property>/it-autoflight/input/ap1-avail</property>
+                        <property>/it-autoflight/input/ap2-avail</property>
+                        <property>/it-autoflight/input/ap3-avail</property>
+                    </and>
+                </condition>
             </item>
             <item>
                 <name>Clock</name>
