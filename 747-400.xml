@@ -4061,7 +4061,6 @@
         <function name="aero/coefficient/dClinboardailerons">
             <description>Roll_moment_due_to_inboard_ailerons</description>
             <product>
-                <value>2</value>
                 <property>aero/function/KdAI</property>
                 <property>aero/coefficient/Clinboardeffect</property>
                 <property>aero/coefficient/dClinboardaeroelastic</property>
@@ -4071,21 +4070,37 @@
         </function>
         
         <function name="aero/function/KdAI">
-            <description>Inboard_aileron_effectiveness_factor</description>
-            <table> <!-- graph 5.0-22 -->
-                <independentVar lookup="row">fcs/aileron[1]/pos-deg</independentVar>
-                <tableData>
-                -20 -1.00
-                -15 -0.80
-                -10 -0.60
-                 -5 -0.26
-                  0  0.00
-                  5  0.26
-                 10  0.60
-                 15  0.80
-                 20  1.00
-                </tableData>
-            </table>
+            <description>Left_and_right_inboard_aileron_effectiveness_factor</description>
+            <sum>
+                <table> <!-- graph 5.0-22 -->
+                    <independentVar lookup="row">fcs/aileron[1]/pos-deg</independentVar>
+                    <tableData>
+                    -20  1.00
+                    -15  0.80
+                    -10  0.60
+                     -5  0.26
+                      0  0.00
+                      5 -0.26
+                     10 -0.60
+                     15 -0.80
+                     20 -1.00
+                    </tableData>
+                </table>
+                <table> <!-- graph 5.0-22 -->
+                    <independentVar lookup="row">fcs/aileron[2]/pos-deg</independentVar>
+                    <tableData>
+                    -20 -1.00
+                    -15 -0.80
+                    -10 -0.60
+                     -5 -0.26
+                      0  0.00
+                      5  0.26
+                     10  0.60
+                     15  0.80
+                     20  1.00
+                    </tableData>
+                </table>
+            </sum>
         </function>
         
         <function name="aero/coefficient/Clinboardeffect">
