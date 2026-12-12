@@ -1005,17 +1005,17 @@
             <default value="fcs/outboard-ailerons-unlocked"/>
             <test logic="AND" value="0">
                 <test logic="OR">
-                    velocities/vc-kts > 238
-                    velocities/mach > 0.53
+                    velocities/vc-kts GT 238
+                    velocities/mach GT 0.53
                 </test>
                 fcs/flap-pos-norm == 0
             </test>
-            <test logic="AND" value="1">
+            <test logic="OR" value="1">
                 <test logic="AND">
                     velocities/vc-kts LT 232
                     velocities/mach LT 0.51
                 </test>
-                fcs/flap-pos-norm == 0
+                fcs/flap-pos-norm GT 0
             </test>
         </switch>
         
